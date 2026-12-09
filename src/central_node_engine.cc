@@ -634,7 +634,6 @@ void Engine::mitigate()
         }
         if (currState != (*fault).second->displayState) {
             (*fault).second->sendUpdate = true;
-            std::cout << (*fault).second->id << " sendUpdate - True\n"; // TEMP
         }
         else {
             (*fault).second->sendUpdate = false;

@@ -481,7 +481,7 @@ std::ostream & operator<<(std::ostream &os, DbIgnoreCondition * const ignoreCond
 
 
   // May omit this once these Ids are used to configure the important information
-  if (ignoreCondition->faults) { 
+  if (ignoreCondition->faults && !ignoreCondition->faults->empty()) { 
     os << " faults[";
     DbFaultMap::iterator fault;
     for (fault = ignoreCondition->faults->begin();
@@ -491,7 +491,7 @@ std::ostream & operator<<(std::ostream &os, DbIgnoreCondition * const ignoreCond
     os << (*fault).second->id <<  "]";
   }
 
-  if (ignoreCondition->faultInputs) { 
+  if (ignoreCondition->faultInputs && !ignoreCondition->faultInputs->empty()) { 
     os << " faultInputs[";
     DbFaultInputMap::iterator faultInput;
     for (faultInput = ignoreCondition->faultInputs->begin();

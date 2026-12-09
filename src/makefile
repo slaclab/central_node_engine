@@ -25,7 +25,7 @@ TESTBINDIR  = O.$(TARCH)
 TESTSRCS    = $(wildcard $(TESTDIR)/*.cc)
 TEST_TARGET = $(patsubst $(TESTDIR)/%.cc, $(TESTBINDIR)/%, $(TESTSRCS))
 
-CXXFLAGS += -g -std=c++0x -fPIC
+CXXFLAGS += -g -O2 -Wall -std=c++0x -fPIC
 CXXFLAGS += $(addprefix -I,. $(CPSW_DIR)/include $(BOOST_DIR)/include $(YAML_CPP_DIR)/include) 
 
 LIBS_EXT = $(addprefix -l,$(LIB_NAME) cpsw yaml-cpp boost_system $(TIRPC_LIBS_$(WITH_TIRPC_$(TARCH))) rt dl)
