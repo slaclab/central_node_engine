@@ -803,6 +803,16 @@ void MpsDb::configureIgnoreConditions()
                 << (*ignoreConditionIt).second->digitalChannelId << ") for IgnoreCondition (" <<  (*ignoreConditionIt).second->id << ")";
             throw(DbException(errorStream.str()));
         }
+
+        // An IgnoreCondition not referenced by any Fault has no faults/faultInputs maps,
+        // which the engine would dereference every cycle. Reject the database.
+        if (!(*ignoreConditionIt).second->faults)
+        {
+            errorStream << "ERROR: Failed to configure database, IgnoreCondition ("
+                << (*ignoreConditionIt).second->id << ", " << (*ignoreConditionIt).second->name
+                << ") is not referenced by any Fault";
+            throw(DbException(errorStream.str()));
+        }
     }
 
 }

@@ -270,13 +270,14 @@ void DbApplicationCard::configureUpdateBuffers() {
         throw(DbException(errorStream.str()));
       }
       uint32_t cardId = (*digitalChannel).second->cardId;
-      if (cardId == number) {
+      if (cardId == this->id) {
         (*digitalChannel).second->setUpdateBuffers(fwUpdateBuffer, wasLowBufferOffset, wasHighBufferOffset);
         (*digitalChannel).second->configured = true;
       }
       else {
         (*digitalChannel).second->configured = false;
-        std::cout << "INFO: Digital Channel " << (*digitalChannel).second->name << " not in this application card.  Configure later..." << std::endl;
+        std::cout << "INFO: Digital Channel " << (*digitalChannel).second->name << " not in this application card " << applicationType->name
+	      << " (Id: " << this->id << ")" << "Configure later..." << std::endl;
       }
     }
   }
