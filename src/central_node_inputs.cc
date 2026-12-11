@@ -328,13 +328,13 @@ bool DbApplicationCard::updateInputs() {
     // when NC mode is on. 
   if (bypass->status == BYPASS_VALID) { 
     if (!bypassed) {
-      Firmware::getInstance().setAppTimeoutEnable(id, false, false); // Don't write to fw, since the active != oldactive will cause a reload ahead
+      Firmware::getInstance().setAppTimeoutEnable(number, false, false); // Don't write to fw, since the active != oldactive will cause a reload ahead
       bypassed = true;
     }
   }
   else {
     if (bypassed) {
-      Firmware::getInstance().setAppTimeoutEnable(id, true, false);
+      Firmware::getInstance().setAppTimeoutEnable(number, true, false);
       bypassed = false;
     }
   }
@@ -342,13 +342,13 @@ bool DbApplicationCard::updateInputs() {
   // Ignore condition check - seperate from bypass because it is not a result of human operator bypass
   if (ignoreStatus == true) { 
     if (!ignored) {
-        Firmware::getInstance().setAppTimeoutEnable(id, false, false); // Don't write to fw, since the active != oldactive will cause a reload ahead
+        Firmware::getInstance().setAppTimeoutEnable(number, false, false); // Don't write to fw, since the active != oldactive will cause a reload ahead
         ignored = true;
     }
   }
   else {
     if (ignored) {
-      Firmware::getInstance().setAppTimeoutEnable(id, true, false);
+      Firmware::getInstance().setAppTimeoutEnable(number, true, false);
       ignored = false;
     }
 

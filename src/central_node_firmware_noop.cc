@@ -89,13 +89,13 @@ int Firmware::createRegisters() {
 void Firmware::writeAppTimeoutMask() {
 }
 
-void Firmware::setAppTimeoutEnable(uint32_t appId, bool enable, bool writeFW) {
+void Firmware::setAppTimeoutEnable(uint32_t appNumber, bool enable, bool writeFW) {
 }
 
 void Firmware::getAppTimeoutStatus() {
 }
 
-bool Firmware::getAppTimeoutStatus(uint32_t appId) {
+bool Firmware::getAppTimeoutStatus(uint32_t appNumber) {
   return false;
 }
 

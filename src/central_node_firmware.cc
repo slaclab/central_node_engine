@@ -326,22 +326,22 @@ void Firmware::writeAppTimeoutMask()
     }
 }
 
-void Firmware::setAppTimeoutEnable(uint32_t appId, bool enable, bool writeFW)
+void Firmware::setAppTimeoutEnable(uint32_t appNumber, bool enable, bool writeFW)
 {
-    // Ignore invalid App IDs
-    if (appId >= FW_NUM_APPLICATION_MASKS)
+    // Ignore invalid app numbers
+    if (appNumber >= FW_NUM_APPLICATION_MASKS)
         return;
 
-    _applicationTimeoutMaskBitSet->set(appId, enable);
+    _applicationTimeoutMaskBitSet->set(appNumber, enable);
 
     // Write the configuration to FW
     if (writeFW)
         writeAppTimeoutMask();
 }
 
-bool Firmware::getAppTimeoutEnable(uint32_t appId)
+bool Firmware::getAppTimeoutEnable(uint32_t appNumber)
 {
-    return _applicationTimeoutMaskBitSet->test(appId);
+    return _applicationTimeoutMaskBitSet->test(appNumber);
 }
 
 void Firmware::getAppTimeoutStatus()
@@ -357,10 +357,10 @@ void Firmware::getAppTimeoutStatus()
 }
 
 // @return true (bit is set) if there is timeout error, false if not (bit reset)
-bool Firmware::getAppTimeoutStatus(uint32_t appId)
+bool Firmware::getAppTimeoutStatus(uint32_t appNumber)
 {
-    if (appId < FW_NUM_APPLICATION_MASKS)
-        return (*_applicationTimeoutErrorBitSet)[appId];
+    if (appNumber < FW_NUM_APPLICATION_MASKS)
+        return (*_applicationTimeoutErrorBitSet)[appNumber];
 
     return true;
 }
