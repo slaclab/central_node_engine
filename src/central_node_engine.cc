@@ -425,6 +425,19 @@ void Engine::evaluateFaults()
         (*fault).second->faulted = false; // Clear the fault - in case it was faulted before
         LOG_TRACE("ENGINE", (*fault).second->name << " current value " << std::hex << faultValue << std::dec);
 
+        // Offline faults are not mitigated, so skip state evaluation
+        if ((*fault).second->faultedOffline)
+        {
+            for (DbFaultStateMap::iterator state = (*fault).second->faultStates->begin();
+                state != (*fault).second->faultStates->end();
+                ++state)
+            {
+                (*state).second->active = false;
+                (*state).second->ignored = false;
+            }
+            continue;
+        }
+
         // Now that a Fault has a new value check if it is in the FaultStates list,
         // and update the allowedBeamClass for the BeamDestinations
         for (DbFaultStateMap::iterator state = (*fault).second->faultStates->begin();
